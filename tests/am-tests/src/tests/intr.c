@@ -1,6 +1,10 @@
 #include <amtest.h>
 
 Context *simple_trap(Event ev, Context *ctx) {
+  //printf("EVENT_IRQ_TIMER=%d\n", EVENT_IRQ_TIMER);
+  //printf("EVENT_IRQ_IODEV=%d\n", EVENT_IRQ_IODEV);
+  //printf("EVENT_YIELD=%d\n", EVENT_YIELD);
+  //printf("event: %d\n", ev.event);
   switch(ev.event) {
     case EVENT_IRQ_TIMER:
       putch('t'); break;

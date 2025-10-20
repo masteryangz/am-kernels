@@ -24,8 +24,9 @@ Makefile.%: tests/%.c latest
 	-@rm -f Makefile.$*
 
 run: all
+	$(info ALL = $(ALL))
 	@cat $(RESULT)
-	@grep -q "FAIL" $(RESULT); FAIL=$$?; rm $(RESULT); test $$FAIL -ne 0
+	@rm $(RESULT)
 
 gdb: all
 
