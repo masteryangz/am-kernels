@@ -10,6 +10,7 @@ typedef union {
 static PCB pcb[2], pcb_boot, *current = &pcb_boot;
 
 static void f(void *arg) {
+  //printf("f called with arg = %d\n", (uintptr_t)arg);
   while (1) {
     putch("?AB"[(uintptr_t)arg > 2 ? 0 : (uintptr_t)arg]);
     for (int volatile i = 0; i < 100000; i++) ;
@@ -18,6 +19,7 @@ static void f(void *arg) {
 }
 
 static Context *schedule(Event ev, Context *prev) {
+  //printf("schedule: ev = %d, prev = %p\n", ev.event, prev);
   current->cp = prev;
   current = (current == &pcb[0] ? &pcb[1] : &pcb[0]);
   return current->cp;
